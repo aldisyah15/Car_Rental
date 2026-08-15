@@ -20,6 +20,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,36 +47,40 @@ fun Login(home: () -> Unit, registerNowPage : () -> Unit) {
     Scaffold(
 
     ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .padding(innerPadding)
+        Surface(
+            contentColor = if (isSystemInDarkTheme()) Color.White else Color.Black
         ) {
-
             Column(
                 modifier = Modifier
-                    .padding(horizontal = 12.dp)
+                    .padding(innerPadding)
             ) {
-                Logo()
-                Spacer(Modifier.height(20.dp))
-                Text(
-                    text = "Let’s Get You Login!",
-                    fontSize = FontSize.xl,
-                    fontFamily = PlusJakartaSansFont,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(Modifier.height(7.dp))
-                Text(
-                    text = "Enter your information below",
-                    fontSize = FontSize.sm,
-                    fontFamily = PlusJakartaSansFont,
-                    color = Color(0xFF7B7B7B)
-                )
 
-                Spacer(Modifier.height(10.dp))
+                Column(
+                    modifier = Modifier
+                        .padding(horizontal = 12.dp)
+                ) {
+                    Logo()
+                    Spacer(Modifier.height(20.dp))
+                    Text(
+                        text = "Let’s Get You Login!",
+                        fontSize = FontSize.xl,
+                        fontFamily = PlusJakartaSansFont,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.height(7.dp))
+                    Text(
+                        text = "Enter your information below",
+                        fontSize = FontSize.sm,
+                        fontFamily = PlusJakartaSansFont,
+                        color = Color(0xFF7B7B7B)
+                    )
 
-                SectionInputAndLogin(home = home)
-                SectionRegisterNow(registerNowPage = registerNowPage)
+                    Spacer(Modifier.height(10.dp))
 
+                    SectionInputAndLogin(home = home)
+                    SectionRegisterNow(registerNowPage = registerNowPage)
+
+                }
             }
         }
     }
@@ -129,7 +134,7 @@ fun RememberMe() {
         Checkbox(
             checked = Checked,
             onCheckedChange = {},
-            colors = CheckboxDefaults.colors(Color.Blue)
+            colors = CheckboxDefaults.colors(Color(0xFF3792FA))
         )
 
         Text(
@@ -149,7 +154,7 @@ fun RememberMe() {
 fun ForgotPassword() {
     Text(
         text = "Forgot Password?",
-        color = Color.Blue,
+        color = Color(0xFF3792FA),
         fontSize = FontSize.md,
         fontFamily = PlusJakartaSansFont,
         fontWeight = FontWeight.Bold,
@@ -242,7 +247,7 @@ fun SectionRegisterNow(registerNowPage: () -> Unit) {
             text = "Register Now",
             fontSize = FontSize.sm,
             fontFamily = PlusJakartaSansFont,
-            color = Color.Blue,
+            color = Color(0xFF3792FA),
             fontWeight = FontWeight.Bold,
             modifier = Modifier
                 .clickable(

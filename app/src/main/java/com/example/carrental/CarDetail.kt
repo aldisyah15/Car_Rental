@@ -49,10 +49,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.example.carrental.Home.Car
 import com.example.carrental.Home.CarList
-import com.example.carrental.Login.LineHorizontal
-import com.example.carrental.ui.components.AppButton
 import com.example.carrental.ui.theme.FontSize
 import com.example.carrental.ui.theme.PlusJakartaSansFont
 
@@ -63,7 +62,7 @@ data class Brand(
 
 
 @Composable
-fun CarDetailScreen(id: String? = "1", navController: NavController) {
+fun CarDetailScreen(id: String? = "1", navController: NavController, navBooking: NavHostController) {
     val car = CarList.find { it.id == id }
     val Pager = rememberPagerState(
         pageCount = { car?.imageID?.size ?: 0 }
@@ -78,7 +77,7 @@ fun CarDetailScreen(id: String? = "1", navController: NavController) {
                     color = if (isSystemInDarkTheme()) Color(0xFF3A3B3F) else Color(
                         0xFFF7F7F7
                     )
-            )
+                )
         ) {
             LazyColumn() {
                 item {
@@ -119,7 +118,7 @@ fun CarDetailScreen(id: String? = "1", navController: NavController) {
 
                         Spacer(Modifier.height(20.dp))
 
-                        CarDetail(car = car, paddingValues = innerPadding)
+                        CarDetail(car = car, paddingValues = innerPadding, navHostController = navBooking)
                     }
                 }
             }
@@ -210,7 +209,7 @@ fun CarouselImage(image: List<Int>, pager: PagerState) {
 
 
 @Composable
-fun CarDetail(car: Car?, paddingValues: PaddingValues) {
+fun CarDetail(car: Car?, paddingValues: PaddingValues, navHostController: NavController) {
     var isExpand by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier
@@ -300,7 +299,7 @@ fun CarDetail(car: Car?, paddingValues: PaddingValues) {
             }
 
             Spacer(Modifier.height(15.dp))
-            SalesProfile(text = car?.salesName ?: "")
+            SalesProfile(text = car?.salesName ?: "", navHostController = navHostController, car = car!!)
         }
     }
 }
@@ -323,17 +322,17 @@ fun Fiture(img: Int, text: String) {
             contentScale = ContentScale.Crop
         )
         Spacer(Modifier.width(7.dp))
-            Text(
-                text = text,
-                fontSize = FontSize.sm,
-                fontFamily = PlusJakartaSansFont,
-                color = if (isSystemInDarkTheme()) Color.White else Color.Black
-            )
+        Text(
+            text = text,
+            fontSize = FontSize.sm,
+            fontFamily = PlusJakartaSansFont,
+            color = if (isSystemInDarkTheme()) Color.White else Color.Black
+        )
     }
 }
 
 @Composable
-fun SalesProfile(text: String) {
+fun SalesProfile(text: String, navHostController: NavController, car: Car) {
     Row(
         modifier = Modifier
             .fillMaxWidth(),
@@ -371,15 +370,15 @@ fun SalesProfile(text: String) {
 
         Row(
         ) {
-                Image(
-                    painter = painterResource(R.drawable.chatting),
-                    contentDescription = "",
-                    modifier = Modifier
-                            .size(48.dp)
-                        .background(Color(0xFF3B82F6), shape = RoundedCornerShape(50))
-                        .padding(12.dp),
-                    alignment = Alignment.Center
-                )
+            Image(
+                painter = painterResource(R.drawable.chatting),
+                contentDescription = "",
+                modifier = Modifier
+                    .size(48.dp)
+                    .background(Color(0xFF3B82F6), shape = RoundedCornerShape(50))
+                    .padding(12.dp),
+                alignment = Alignment.Center
+            )
 
         }
     }
@@ -387,7 +386,7 @@ fun SalesProfile(text: String) {
     Spacer(Modifier.height(15.dp))
     BookNow(
         text = "Book Now",
-        onClick = { /*TODO*/ },
+        onClick = { navHostController.navigate("Booking/${car.id}")},
         modifier = Modifier,
         bgColor = Color(0xFF3B82F6),
         txColor = if (isSystemInDarkTheme()) Color.White else Color.Black
@@ -422,5 +421,5 @@ fun BookNow(text: String, onClick: () -> Unit, modifier: Modifier, bgColor: Colo
 @Composable
 @Preview()
 fun CarDetailScreenPreview() {
-    CarDetailScreen(id = "1", navController = {} as NavController)
+    CarDetailScreen(id = "1", navController = {} as NavController, navBooking = {} as NavController as NavHostController,)
 }
