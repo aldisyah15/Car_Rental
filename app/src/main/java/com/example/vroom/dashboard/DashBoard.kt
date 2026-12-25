@@ -64,7 +64,9 @@ fun DashboardScreen(
                     viewModelBooking = bookingViewModel
                 )
             }
-            composable("Profile") { }
+            composable("Profile") {
+
+            }
         }
     }
 }
