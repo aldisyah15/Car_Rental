@@ -3,6 +3,7 @@ package com.example.vroom.screen.bookings
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
+import com.example.vroom.R
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -51,7 +52,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.vroom.R
 import com.example.vroom.screen.reviewBooking.viewModelBooking.BookingUiState
 import com.example.vroom.screen.reviewBooking.viewModelBooking.BookingViewModel
 import com.example.vroom.ui.theme.ScreenPadding
