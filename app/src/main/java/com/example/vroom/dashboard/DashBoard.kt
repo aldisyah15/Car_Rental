@@ -17,12 +17,15 @@ import com.example.vroom.screen.reviewBooking.viewModelBooking.BookingViewModel
 import com.example.vroom.screen.favorite.FavoriteScreen
 import com.example.vroom.screen.home.BottomBar
 import com.example.vroom.screen.home.HomeScreen
+import com.example.vroom.screen.profile.ProfileScreen
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun DashboardScreen(
     onToBookingDetail: NavHostController,
-    bookingViewModel: BookingViewModel
+    bookingViewModel: BookingViewModel,
+    isDark: Boolean,
+    onToggleChange: (Boolean) -> Unit
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -65,7 +68,10 @@ fun DashboardScreen(
                 )
             }
             composable("Profile") {
-
+                ProfileScreen(
+                    isDark = isDark,
+                    onToggleChange = onToggleChange
+                )
             }
         }
     }

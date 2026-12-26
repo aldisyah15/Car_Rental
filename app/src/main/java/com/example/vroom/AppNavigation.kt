@@ -20,7 +20,10 @@ import retrofit2.HttpException
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun AppNavigation() {
+fun AppNavigation(
+    isDark: Boolean,
+    onToggleChange: (Boolean) -> Unit
+) {
     val navController = rememberNavController()
     val context = LocalContext.current
     val sessionManager = SessionManager(context)
@@ -73,6 +76,8 @@ fun AppNavigation() {
             DashboardScreen(
                 onToBookingDetail = navController,
                 bookingViewModel = bookingViewModel,
+                isDark = isDark,
+                onToggleChange = onToggleChange,
             )
         }
         composable("payment_qris") {
