@@ -86,5 +86,10 @@ interface ApiService {
     suspend fun GetBookingAll(
         @Header("Authorization") token: String
     ): RespondBookinglist
+
+    @GET("user")
+    suspend fun GetProfileUser(
+        @Header("Authorization") token: String
+    ): User
 }
 
