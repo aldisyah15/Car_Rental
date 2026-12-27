@@ -12,5 +12,5 @@ data class User(
     val Email    :String,
     val Username: String,
     val Phone:    String,
-    val Photo:    String
+    val Photo:    String? = null
 )
