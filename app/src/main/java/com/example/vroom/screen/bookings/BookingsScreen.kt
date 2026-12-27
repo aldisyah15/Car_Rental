@@ -99,7 +99,9 @@ fun BookingScreen(
                         val bookings = state.bookings ?: emptyList()
                         Log.d("data", "$bookings")
 
-                        LazyColumn {
+                        LazyColumn(
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                             items(bookings) { booking ->
                                 BookingList(
                                     idOrder = booking.IdOrder.toString(),
