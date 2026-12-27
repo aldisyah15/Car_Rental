@@ -1,7 +1,9 @@
 package com.example.vroom.screen.profile
 
 import android.widget.Space
+import androidx.compose.animation.Animatable
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -24,7 +26,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -34,10 +38,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
@@ -49,16 +56,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.vroom.R
 import com.example.vroom.ui.theme.ScreenPadding
+import kotlinx.coroutines.launch
 
 @Composable
 fun ProfileScreen(
     isDark: Boolean,
     onToggleChange: (Boolean) -> Unit
 ) {
+    val scrollState = rememberScrollState()
+    var expanded by remember { mutableStateOf<String?>(null) }
     Surface(
         modifier = Modifier
             .fillMaxSize()
-            .padding(ScreenPadding),
+            .padding(ScreenPadding)
+            .verticalScroll(scrollState),
         color = MaterialTheme.colorScheme.background
     ) {
         Column() {
@@ -81,7 +92,11 @@ fun ProfileScreen(
                   colorIconBooking = if (isSystemInDarkTheme()) Color.White else Color.Black,
                   bgColor = if (isSystemInDarkTheme()) Color(0xFF242528) else Color(
                       0xFFF7F7F7
-                  )
+                  ),
+                  isExpanded = expanded == "My Bookings",
+                  onItemsClick = {
+                      expanded = if (expanded == "My Bookings") null else "My Bookings"
+                  }
               )
               ProfileItem(
                   iconBooking = R.drawable.card,
@@ -89,14 +104,18 @@ fun ProfileScreen(
                   colorIconBooking = if (isSystemInDarkTheme()) Color.White else Color.Black,
                   bgColor = if (isSystemInDarkTheme()) Color(0xFF242528) else Color(
                       0xFFF7F7F7
-                  )
+                  ),
+                  isExpanded = expanded == "My Cards",
+                  onItemsClick = {
+                      expanded = if (expanded == "My Cards") null else "My Cards"
+                  }
               )
              ProfileItemDarkLightMode(
                  title = "Dark Mode",
                  iconBooking = R.drawable.card,
                  colorIconBooking = if (isSystemInDarkTheme()) Color.White else Color.Black,
                  isDark = isDark,
-                 onToggleChange = onToggleChange
+                 onToggleChange = onToggleChange,
              )
               ProfileItem(
                   iconBooking = R.drawable.privacy,
@@ -104,7 +123,11 @@ fun ProfileScreen(
                   colorIconBooking = if (isSystemInDarkTheme()) Color.White else Color.Black,
                   bgColor = if (isSystemInDarkTheme()) Color(0xFF242528) else Color(
                       0xFFF7F7F7
-                  )
+                  ),
+                  isExpanded = expanded == "Privacy Policy",
+                  onItemsClick = {
+                      expanded = if (expanded == "Privacy Policy") null else "Privacy Policy"
+                  }
               )
               ProfileItem(
                   iconBooking = R.drawable.terms_condition,
@@ -112,7 +135,11 @@ fun ProfileScreen(
                   colorIconBooking = if (isSystemInDarkTheme()) Color.White else Color.Black,
                   bgColor = if (isSystemInDarkTheme()) Color(0xFF242528) else Color(
                       0xFFF7F7F7
-                  )
+                  ),
+                  isExpanded = expanded == "Terms & Conditions",
+                  onItemsClick = {
+                      expanded = if (expanded == "Terms & Conditions") null else "Terms & Conditions"
+                  }
               )
               ProfileItem(
                   iconBooking = R.drawable.logout,
@@ -188,11 +215,38 @@ fun ProfileItem(
     iconBooking: Int,
     title: String,
     colorIconBooking: Color,
-    bgColor: Color
+    bgColor: Color,
+    isExpanded: Boolean = false,
+    onItemsClick: () -> Unit = {}
 ) {
+    var isPressed by remember { mutableStateOf(false) }
+    val interaction = remember { MutableInteractionSource() }
+    val isPressedScale by interaction.collectIsPressedAsState()
+    val scope = rememberCoroutineScope()
+    val scale = remember { Animatable(1.0f) }
+
+
+    val rotation by animateFloatAsState(
+        targetValue = if (isExpanded) 90f else 0f,
+        animationSpec = tween(durationMillis = 100)
+    )
+
    Row(
        modifier = Modifier
-           .fillMaxWidth(),
+           .fillMaxWidth()
+           .graphicsLayer(
+               scaleX = scale.value,
+               scaleY = scale.value
+           )
+           .clickable(
+               interactionSource = remember { MutableInteractionSource() },
+           ){
+               onItemsClick()
+               scope.launch {
+                   scale.animateTo(1.15f, animationSpec = tween(80))
+                   scale.animateTo(1.0f, animationSpec = spring(dampingRatio = 0.4f, stiffness = 400f))
+               }
+           },
        verticalAlignment = Alignment.CenterVertically,
        horizontalArrangement = Arrangement.SpaceBetween
    ) {
@@ -225,9 +279,9 @@ fun ProfileItem(
        Image(
            painter = painterResource(R.drawable.right_arrow),
            contentDescription = null,
-           modifier = Modifier.size(15.dp),
+           modifier = Modifier.size(15.dp).rotate(rotation).clickable{onItemsClick()},
            colorFilter = ColorFilter.tint(
-               color = if (isSystemInDarkTheme()) Color.White else Color.Black
+               color = MaterialTheme.colorScheme.onSurface
            ))
    }
 }
