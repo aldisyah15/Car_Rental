@@ -29,12 +29,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.vroom.R
 import com.example.vroom.ui.theme.ScreenPadding
 import kotlinx.coroutines.launch
@@ -61,10 +64,16 @@ import kotlinx.coroutines.launch
 @Composable
 fun ProfileScreen(
     isDark: Boolean,
-    onToggleChange: (Boolean) -> Unit
+    onToggleChange: (Boolean) -> Unit,
+    viewModel: ProfileViewModel = viewModel()
 ) {
     val scrollState = rememberScrollState()
     var expanded by remember { mutableStateOf<String?>(null) }
+    val uiState = viewModel.uiState
+
+    LaunchedEffect(Unit) {
+        viewModel.GetUserProfile()
+    }
     Surface(
         modifier = Modifier
             .fillMaxSize()
@@ -79,7 +88,25 @@ fun ProfileScreen(
                 fontSize = 20.sp
             )
             Spacer(modifier = Modifier.height(20.dp))
-            InfoProfile()
+           when(uiState) {
+               is ProfileUiState.Loading -> {
+                   CircularProgressIndicator()
+               }
+               is ProfileUiState.Error -> {
+                   Text(
+                       text = "Terjadi Error"
+                   )
+               }
+               is ProfileUiState.Success -> {
+                   val user = uiState.data
+                   InfoProfile(
+                       name = user.Name,
+                       gmail = user.Email
+                   )
+               }
+
+               else -> {}
+           }
             Spacer(Modifier.height(10.dp))
             HorizontalDivider()
             Spacer(Modifier.height(20.dp))
@@ -153,7 +180,10 @@ fun ProfileScreen(
 }
 
 @Composable
-fun InfoProfile() {
+fun InfoProfile(
+    name: String,
+    gmail: String
+) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
 
@@ -182,12 +212,12 @@ fun InfoProfile() {
         )
         Column() {
             Text(
-                text = "Kane Willioms",
+                text = name,
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp
             )
             Text(
-                text = "kane.willioms@example.com",
+                text = gmail,
                 fontSize = 16.sp,
                 color = Color(0xFF7B7B7B)
             )
