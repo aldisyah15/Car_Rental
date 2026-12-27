@@ -23,7 +23,8 @@ private val DarkColorScheme = darkColorScheme(
     background = Color.Black,
     surface = Color.Black,
     onSurface = Color.White,
-    onSurfaceVariant = Color.White
+    onSurfaceVariant = Color.White,
+    surfaceContainer = Color(0xFF242528)
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -34,7 +35,8 @@ private val LightColorScheme = lightColorScheme(
     background = Color.White,
     surface = Color.White,
     onSurface = Color.Black,
-    onSurfaceVariant = Color.Black
+    onSurfaceVariant = Color.Black,
+    surfaceContainer = Color(0xFFF7F7F7)
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
