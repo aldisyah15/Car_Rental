@@ -143,7 +143,6 @@ fun HomeScreen(
                                 car_id = car.Id,
                                 onNavigateToDetail = navHostController,
                                 bookingViewModel = bookingViewModel,
-                                navController = navController
                             )
                         }
                     }
@@ -240,8 +239,8 @@ fun ButtomNavItem(
 @Composable
 fun HeaderDetail(logo: List<Car>, user: User?) {
     Surface(
-        color = if (isSystemInDarkTheme()) Color.Black else Color.White,
-        contentColor = if (isSystemInDarkTheme()) Color.White else Color.Black
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         Column(
             modifier = Modifier
@@ -257,16 +256,14 @@ fun HeaderDetail(logo: List<Car>, user: User?) {
                 Box(
                     modifier = Modifier
                         .background(
-                            color = if (isSystemInDarkTheme()) Color(0xFF242528) else Color(
-                                0xFFF7F7F7
-                            ), shape = RoundedCornerShape(50)
+                            color = MaterialTheme.colorScheme.surfaceContainer, shape = RoundedCornerShape(50)
                         )
                         .size(40.dp),
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.notification),
                         contentDescription = null,
-                        tint = if (isSystemInDarkTheme()) Color.White else Color.Black,
+                        tint = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.align(alignment = Alignment.Center)
                     )
                 }
@@ -311,9 +308,7 @@ fun LogoCar(logo: String, text: String) {
             modifier = Modifier
                 .clip(RoundedCornerShape(50))
                 .background(
-                    color = if (isSystemInDarkTheme()) Color(0xFF242528) else Color(
-                        0xFFF7F7F7
-                    )
+                    color = MaterialTheme.colorScheme.surfaceContainer
                 )
                 .padding(20.dp)
         ) {
@@ -353,7 +348,7 @@ fun Search() {
                 placeholder = {
                     Text(
                         text = "Search",
-                        color = if (isSystemInDarkTheme()) Color.White else Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 },
                 leadingIcon = {
@@ -361,15 +356,15 @@ fun Search() {
                         painter = painterResource(R.drawable.search),
                         contentDescription = "Search Icon",
                         modifier = Modifier,
-                        tint = if (isSystemInDarkTheme()) Color.White else Color.Black
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 },
                 trailingIcon = null,
                 interactionSource = null,
                 colors = SearchBarDefaults.inputFieldColors(
-                    focusedTextColor = if (isSystemInDarkTheme()) Color.White else Color.Black,
-                    unfocusedContainerColor = if (isSystemInDarkTheme()) Color.Black else Color.White,
-                    focusedContainerColor = if (isSystemInDarkTheme()) Color.Black else Color.White,
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -402,10 +397,8 @@ fun CarDetail(
     isVaforite: Boolean = false,
     onFavoriteClick: () -> Unit,
     onNavigateToDetail: NavController,
-    navController: NavController,
     bookingViewModel: BookingViewModel = viewModel()
 ) {
-    var isLoading by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
 
@@ -419,9 +412,9 @@ fun CarDetail(
     )
 
     Surface(
-        color = if (isSystemInDarkTheme()) Color(0xFF242528) else Color(0xFFF7F7F7),
+        color = MaterialTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(16.dp),
-        contentColor = if (isSystemInDarkTheme()) Color.White else Color.Black,
+        contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
         Column(
             modifier = Modifier
@@ -441,7 +434,7 @@ fun CarDetail(
                 Box(
                     modifier = Modifier
                         .background(
-                            color = if (isSystemInDarkTheme()) Color.Black else Color.White,
+                            color = MaterialTheme.colorScheme.surface,
                             shape = RoundedCornerShape(50)
                         )
                         .padding(4.dp)
@@ -449,7 +442,7 @@ fun CarDetail(
                     Icon(
                         painter = painterResource(if (isVaforite) R.drawable.heart_red else R.drawable.heart),
                         contentDescription = null,
-                        tint = if (isVaforite) Color.Unspecified else (if (isSystemInDarkTheme()) Color.White else Color.Black),
+                        tint = if (isVaforite) Color.Unspecified else (MaterialTheme.colorScheme.onSurface),
                         modifier = Modifier
                             .clickable(
                                 onClick = {
